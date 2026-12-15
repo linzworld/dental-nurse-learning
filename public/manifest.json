@@ -1,0 +1,16 @@
+{
+  "name": "牙护小站 · 口腔护士上手学习系统",
+  "short_name": "牙护小站",
+  "description": "面向国内口腔诊所护士与牙科助理的学习攻略、项目分类、备台清单、刷题错题本与图文笔记工具",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#0d9488",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
