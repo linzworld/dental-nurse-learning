@@ -7,15 +7,13 @@ import {
   Compass,
   HelpCircle,
   Home,
-  LogOut,
   NotebookPen,
   Sparkles,
 } from 'lucide-react'
-import { GuideView, type GuideSubTab } from './components/GuideView'
+import { GuideView } from './components/GuideView'
 import { HomeView } from './components/HomeView'
 import { KnowledgeView } from './components/KnowledgeView'
 import { NotesView } from './components/NotesView'
-import { PhoneLoginScreen } from './components/PhoneLoginScreen'
 import { QuizAndWrongView } from './components/QuizAndWrongView'
 import { AiImportModal, CloudSyncModal } from './components/SyncAndImportModal'
 import { TrayAndInstrumentView } from './components/TrayAndInstrumentView'
@@ -24,12 +22,10 @@ import {
   type GistSyncConfig,
   loadGistConfig,
   loadLocalDataset,
-  loadSavedPhone,
   pullFromGist,
   pushToGist,
   saveGistConfig,
   saveLocalDataset,
-  savePhone,
   tryConsumeSyncConfigFromHash,
 } from './lib/storage'
 import type {
@@ -53,15 +49,11 @@ const NAV_ITEMS: { key: TabKey; label: string; icon: typeof Home }[] = [
   { key: 'notes', label: '笔记', icon: NotebookPen },
 ]
 
-const DEFAULT_GIST_ID = (import.meta.env.VITE_DEFAULT_GIST_ID as string | undefined) ?? ''
-
 export function App() {
-  const [phone, setPhone] = useState<string>(() => loadSavedPhone())
   const [activeTab, setActiveTab] = useState<TabKey>('home')
-  const [guideSubTab, setGuideSubTab] = useState<GuideSubTab>('visual')
   const [knowledgeInitCategory, setKnowledgeInitCategory] = useState<CategoryId | 'all'>('all')
   const [dataset, setDataset] = useState<AppDataset>(() =>
-    mergeWithSeedDataset(loadLocalDataset(loadSavedPhone()))
+    mergeWithSeedDataset(loadLocalDataset())
   )
   const [showAiImport, setShowAiImport] = useState(false)
   const [showCloudModal, setShowCloudModal] = useState(false)
@@ -79,17 +71,16 @@ export function App() {
   const cloudSyncTimer = useRef<number | null>(null)
   const skipNextCloudSave = useRef(false)
 
-  const pullCloud = useCallback(async (cfg: GistSyncConfig, targetPhone: string) => {
-    if (!targetPhone) return
+  const pullCloud = useCallback(async (cfg: GistSyncConfig) => {
     setSyncStatus('syncing')
     setSyncError(undefined)
     try {
-      const cloud = await pullFromGist(cfg, targetPhone)
+      const cloud = await pullFromGist(cfg)
       if (cloud && Object.keys(cloud).length > 0) {
         skipNextCloudSave.current = true
         const merged = mergeWithSeedDataset(cloud)
         setDataset(merged)
-        saveLocalDataset(targetPhone, merged)
+        saveLocalDataset(merged)
       }
       setSyncStatus('synced')
       setLastSyncTime(new Date().toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit' }))
@@ -99,16 +90,15 @@ export function App() {
     }
   }, [])
 
-  // 登录或已绑定 Gist 时自动拉取该手机号对应的最新云端存档
+  // 打开页面时自动拉取最新云端存档
   useEffect(() => {
-    if (!gistConfig || !phone) return
-    void pullCloud(gistConfig, phone)
-  }, [gistConfig, phone, pullCloud])
+    if (!gistConfig) return
+    void pullCloud(gistConfig)
+  }, [gistConfig, pullCloud])
 
   // 本地自动保存 + 已绑定 Gist 时防抖自动上传云端
   useEffect(() => {
-    if (!phone) return
-    saveLocalDataset(phone, dataset)
+    saveLocalDataset(dataset)
 
     if (!gistConfig) return
     if (skipNextCloudSave.current) {
@@ -122,7 +112,7 @@ export function App() {
     setSyncStatus('syncing')
     cloudSyncTimer.current = window.setTimeout(async () => {
       try {
-        await pushToGist(gistConfig, phone, dataset)
+        await pushToGist(gistConfig, dataset)
         setSyncStatus('synced')
         setSyncError(undefined)
         setLastSyncTime(
@@ -137,27 +127,13 @@ export function App() {
     return () => {
       if (cloudSyncTimer.current) window.clearTimeout(cloudSyncTimer.current)
     }
-  }, [dataset, gistConfig, phone])
-
-  const handlePhoneLogin = (nextPhone: string) => {
-    savePhone(nextPhone)
-    setPhone(nextPhone)
-    skipNextCloudSave.current = true
-    setDataset(mergeWithSeedDataset(loadLocalDataset(nextPhone)))
-  }
-
-  const handlePhoneLogout = () => {
-    savePhone('')
-    setPhone('')
-  }
+  }, [dataset, gistConfig])
 
   const handleSaveGistConfig = async (cfg: GistSyncConfig) => {
     setSyncError(undefined)
     saveGistConfig(cfg)
     setGistConfig(cfg)
-    if (phone) {
-      await pullCloud(cfg, phone)
-    }
+    await pullCloud(cfg)
   }
 
   const handleClearGistConfig = () => {
@@ -168,11 +144,11 @@ export function App() {
   }
 
   const handlePushNow = async () => {
-    if (!gistConfig || !phone) return
+    if (!gistConfig) return
     setSyncStatus('syncing')
     setSyncError(undefined)
     try {
-      await pushToGist(gistConfig, phone, dataset)
+      await pushToGist(gistConfig, dataset)
       setSyncStatus('synced')
       setLastSyncTime(new Date().toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit' }))
     } catch (err: unknown) {
@@ -181,12 +157,9 @@ export function App() {
     }
   }
 
-  const handleNavigate = (tab: TabKey, categoryId?: CategoryId, nextGuideSubTab?: GuideSubTab) => {
+  const handleNavigate = (tab: TabKey, categoryId?: CategoryId) => {
     if (tab === 'knowledge') {
       setKnowledgeInitCategory(categoryId ?? 'all')
-    }
-    if (tab === 'guide' && nextGuideSubTab) {
-      setGuideSubTab(nextGuideSubTab)
     }
     setActiveTab(tab)
     window.scrollTo({ top: 0, behavior: 'smooth' })
@@ -398,35 +371,6 @@ export function App() {
   }
 
   const activeWrongCount = Object.values(dataset.wrongRecords).filter((r) => !r.mastered).length
-  const displaySuffix = `尾号 ${phone}`
-
-  if (!phone) {
-    return (
-      <>
-        <PhoneLoginScreen
-          hasCloudSync={Boolean(gistConfig)}
-          onLogin={handlePhoneLogin}
-          onOpenAdminSync={() => setShowCloudModal(true)}
-        />
-        {showCloudModal && (
-          <CloudSyncModal
-            gistConfig={gistConfig}
-            defaultGistId={DEFAULT_GIST_ID}
-            syncStatus={syncStatus}
-            syncError={syncError}
-            lastSyncTime={lastSyncTime}
-            onSaveConfig={handleSaveGistConfig}
-            onClearConfig={handleClearGistConfig}
-            onPullNow={async () => {
-              if (gistConfig && phone) await pullCloud(gistConfig, phone)
-            }}
-            onPushNow={handlePushNow}
-            onClose={() => setShowCloudModal(false)}
-          />
-        )}
-      </>
-    )
-  }
 
   return (
     <div className="min-h-screen bg-slate-50 pb-20 md:pb-10">
@@ -486,7 +430,7 @@ export function App() {
               type="button"
               onClick={() => setShowCloudModal(true)}
               className="inline-flex items-center gap-1 rounded-xl border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-600 transition hover:bg-slate-50"
-              title="同步状态与设置"
+              title="云端同步状态"
             >
               {gistConfig ? (
                 <Cloud className="h-3.5 w-3.5 text-teal-600" />
@@ -494,18 +438,14 @@ export function App() {
                 <CloudOff className="h-3.5 w-3.5 text-slate-400" />
               )}
               <span className="hidden sm:inline">
-                {displaySuffix}
-                {gistConfig && syncStatus === 'syncing' ? ' · 同步中' : ''}
+                {gistConfig
+                  ? syncStatus === 'syncing'
+                    ? '同步中'
+                    : syncStatus === 'error'
+                      ? '同步异常'
+                      : '已同步'
+                  : '云同步'}
               </span>
-            </button>
-            <button
-              type="button"
-              onClick={handlePhoneLogout}
-              className="rounded-xl p-1.5 text-slate-400 transition hover:bg-slate-100 hover:text-slate-700"
-              title="切换尾号"
-              aria-label="切换尾号"
-            >
-              <LogOut className="h-4 w-4" />
             </button>
           </div>
         </div>
@@ -523,7 +463,6 @@ export function App() {
         {activeTab === 'guide' && (
           <GuideView
             completedStepIds={dataset.progress.completedStepIds}
-            initialSubTab={guideSubTab}
             onToggleStep={handleToggleStep}
             onGoToCategory={(catId) => handleNavigate('knowledge', catId)}
           />
@@ -605,14 +544,13 @@ export function App() {
       {showCloudModal && (
         <CloudSyncModal
           gistConfig={gistConfig}
-          defaultGistId={DEFAULT_GIST_ID}
           syncStatus={syncStatus}
           syncError={syncError}
           lastSyncTime={lastSyncTime}
           onSaveConfig={handleSaveGistConfig}
           onClearConfig={handleClearGistConfig}
           onPullNow={async () => {
-            if (gistConfig && phone) await pullCloud(gistConfig, phone)
+            if (gistConfig) await pullCloud(gistConfig)
           }}
           onPushNow={handlePushNow}
           onClose={() => setShowCloudModal(false)}

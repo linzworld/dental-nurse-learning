@@ -1,50 +1,19 @@
 import type { AppDataset } from '../types/dental'
 
-const STORAGE_PREFIX = 'dental_nurse_learning_v1'
-const PHONE_KEY = 'dental_nurse_phone_v1'
+const STORAGE_KEY = 'dental_nurse_learning_v1'
 const GIST_CONFIG_KEY = 'dental_nurse_gist_sync_v1'
+const GIST_FILENAME = 'dental-nurse-sync.json'
 
 export interface GistSyncConfig {
   gistId: string
   token: string
 }
 
-function getLocalStorageKey(phone: string): string {
-  return `${STORAGE_PREFIX}_${phone || 'default'}`
-}
-
-function getGistFilename(phone: string): string {
-  const clean = phone.replace(/\D/g, '')
-  return clean ? `dental-user-${clean}.json` : 'dental-nurse-sync.json'
-}
-
-export function loadSavedPhone(): string {
+export function loadLocalDataset(): Partial<AppDataset> | null {
   try {
-    const saved = (localStorage.getItem(PHONE_KEY) ?? '').trim()
-    if (/^\d{4}$/.test(saved)) return saved
-    if (saved) {
-      localStorage.removeItem(PHONE_KEY)
-      localStorage.removeItem(getLocalStorageKey(saved))
-    }
-    return ''
-  } catch {
-    return ''
-  }
-}
-
-export function savePhone(phone: string): void {
-  if (!phone) {
-    localStorage.removeItem(PHONE_KEY)
-    return
-  }
-  localStorage.setItem(PHONE_KEY, phone.trim())
-}
-
-export function loadLocalDataset(phone: string): Partial<AppDataset> | null {
-  try {
-    const raw =
-      localStorage.getItem(getLocalStorageKey(phone)) ??
-      localStorage.getItem(STORAGE_PREFIX)
+    // 清理旧版本残留的手机号本地缓存
+    localStorage.removeItem('dental_nurse_phone_v1')
+    const raw = localStorage.getItem(STORAGE_KEY)
     if (!raw) return null
     return JSON.parse(raw) as Partial<AppDataset>
   } catch {
@@ -52,9 +21,9 @@ export function loadLocalDataset(phone: string): Partial<AppDataset> | null {
   }
 }
 
-export function saveLocalDataset(phone: string, dataset: AppDataset): void {
+export function saveLocalDataset(dataset: AppDataset): void {
   try {
-    localStorage.setItem(getLocalStorageKey(phone), JSON.stringify(dataset))
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(dataset))
   } catch (err) {
     console.warn('本地存储空间不足，建议适当清理大图片或使用导出备份', err)
   }
@@ -113,10 +82,7 @@ export function buildOneClickSyncUrl(config: GistSyncConfig): string {
   return `${base}#gist_sync=${payload}`
 }
 
-export async function pullFromGist(
-  config: GistSyncConfig,
-  phone: string
-): Promise<Partial<AppDataset> | null> {
+export async function pullFromGist(config: GistSyncConfig): Promise<Partial<AppDataset> | null> {
   const res = await fetch(`https://api.github.com/gists/${encodeURIComponent(config.gistId)}`, {
     headers: {
       Authorization: `Bearer ${config.token}`,
@@ -129,8 +95,7 @@ export async function pullFromGist(
   const data = (await res.json()) as {
     files?: Record<string, { content?: string; truncated?: boolean; raw_url?: string }>
   }
-  const filename = getGistFilename(phone)
-  const file = data.files?.[filename]
+  const file = data.files?.[GIST_FILENAME] ?? Object.values(data.files ?? {})[0]
   if (!file) return null
 
   let content = file.content ?? ''
@@ -142,12 +107,7 @@ export async function pullFromGist(
   return JSON.parse(content) as Partial<AppDataset>
 }
 
-export async function pushToGist(
-  config: GistSyncConfig,
-  phone: string,
-  dataset: AppDataset
-): Promise<void> {
-  const filename = getGistFilename(phone)
+export async function pushToGist(config: GistSyncConfig, dataset: AppDataset): Promise<void> {
   const res = await fetch(`https://api.github.com/gists/${encodeURIComponent(config.gistId)}`, {
     method: 'PATCH',
     headers: {
@@ -157,7 +117,7 @@ export async function pushToGist(
     },
     body: JSON.stringify({
       files: {
-        [filename]: {
+        [GIST_FILENAME]: {
           content: JSON.stringify(dataset),
         },
       },
