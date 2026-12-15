@@ -186,6 +186,102 @@ export const STUDY_ROADMAP: StudyStep[] = [
 
 export const INITIAL_KNOWLEDGE: KnowledgeItem[] = [
   {
+    id: 'know-clinic-rct-prep-fill',
+    categoryId: 'endodontics',
+    title: '诊室实战：根备 + 根充 + 树脂封闭全流程（笔记精讲）',
+    subtitle: '手写笔记整理 · 含通俗原理拆解',
+    difficulty: '常用',
+    summary:
+      '把“打开暂封 → 测根长 → 一锉一冲一擦循环机扩 → iRoot SP 根充 → 八代粘接+F03+玛吉补牙”拆成 4 大段理解，记住规律就完全不用死记硬背。',
+    indications: [
+      '【通俗理解】整个过程其实就干 4 件事：① 打开上次封口并量深度；② 用由细到粗的机扩锉把根管打磨冲洗干净；③ 用糊剂（SP）+ 牙胶尖把根管严密堵死；④ 立刻用树脂把牙齿表面洞口补好。',
+      '【机扩锉型号秒懂】2004 / 2504 / 3004 / 3504 / 3006：前两位是尖端粗细（20=0.20mm，数字越大越粗），后两位是锥度（04=4%锥度，06=6%大锥度）。顺着从小号换到大号，像“逐级钻孔”一样把根管修成顺滑的漏斗形。',
+    ],
+    procedureSteps: [
+      {
+        step: '一、打开封口 & 测根长',
+        nurseAction:
+          '安置患者 → 递口镜、镊子 → 裂钻环形打开暂封口 → 探针勾出上次封药 → 镊子夹走 → 生理盐水冲 + 吸唾 → 挂根测仪唇钩 → 夹 C+ 锉（专门疏通细小根管的加强锉）测根管工作长度。',
+      },
+      {
+        step: '二、机扩黄金循环（“递次氯 → 装锉 → 纱布擦 → 盐水冲 → 吸唾”）',
+        nurseAction:
+          '每换一根锉都重复这个固定节拍！锉的升级顺序：通道锉 → 开口锉（非必要）→ 2004（成型锉）→ 2504 → 3004 → 3504（或 3006）。记住“一锉一冲一擦”，递次氯酸钠溶解残髓，医生扩完立刻用纱布擦净锉上碎屑，再盐水冲+吸唾。',
+      },
+      {
+        step: '三、隔湿、试尖与 SP 根管充填',
+        nurseAction:
+          '镊子夹 2 个隔湿棉球 → 交替递吸潮纸尖吸干根管 + 试牙胶尖（按长度需要时备剪刀修剪）→ 递 iRoot SP 糊剂（递前务必先挤压通畅！）→ 给常规纸尖 → 按长度递牙胶尖 → 携热器烫断多余牙胶 → 镊子立刻夹走切段部分 → 垂直加压器压实 → 小棉球吸干多余糊剂。',
+      },
+      {
+        step: '四、冠方树脂封闭（马上把洞补好）',
+        nurseAction:
+          '磷酸酸蚀剂（15-30s）→ 递探针 → 冲洗 + 吸唾 → 小毛刷蘸八代粘接剂（涂两次，再递粘接剂）→ 光固化灯 → F03（流体树脂垫底封根管口）→ 探针排气泡 → 光固化灯 → 填充器 + 玛吉（膏体树脂塑形）→ 光固化灯 → 镊子撤棉球 → 圆抛抛光 + 吸唾 → 咬合纸调颌。',
+      },
+    ],
+    postOpCare: [
+      '本次已同步完成根充与树脂充填，24 小时内尽量避免用患牙咬过硬食物。',
+      '根充后 1-3 天内可能出现轻微咬合胀痛，属正常反应；如剧烈疼痛或肿胀需及时复诊。',
+      '根管治疗后的牙齿抗折力下降，后期建议遵医嘱做全冠或高嵌体保护。',
+    ],
+    pitfalls: [
+      '递 iRoot SP 根充糊剂前，护士一定要先在纱布上轻挤一下确认针头通畅，避免医生在口内挤不出来或一下爆挤过多！',
+      '携热器烫断牙胶后，左手提前拿好镊子准备夹走切段，紧接着递垂直加压器，衔接越快根充越密实。',
+      '机扩换锉时不要把 2504、3004、3504 混在一起，按顺序排好并每次用湿纱布把螺纹里的牙本质碎屑擦干净。',
+    ],
+    tags: ['根备根充', 'iRoot SP', '机扩顺序', '八代粘接', 'F03', '玛吉树脂', '手写笔记'],
+    images: ['./uploads/img_1019.jpg'],
+    createdAt: '2026-12-14T22:50:00Z',
+  },
+  {
+    id: 'know-clinic-pulp-open',
+    categoryId: 'endodontics',
+    title: '诊室实战：开髓准备与封药（活髓失活剂 vs 死髓 CP）',
+    subtitle: '手写笔记整理 · 含通俗原理拆解',
+    difficulty: '入门',
+    summary:
+      '根管治疗第一次就诊的核心配合流程：分清活髓牙（打麻药 + 封失活剂）与死髓牙（封 CP 樟脑酚），以及最后为什么暂封膏后面一定要递湿棉球。',
+    indications: [
+      '【活髓牙开髓】牙神经还是活的、很痛 → 必须先打麻药（准备麻药、抽麻药），打开髓腔露髓后封「失活剂」（俗称杀神经药），让牙髓在几天内无痛失活。',
+      '【死髓牙开髓】牙神经已经坏死发臭/发炎 → 重点是打开引流、清洗消毒，封药用「CP（樟脑酚）」棉球抑菌止痛，而不是失活剂。',
+    ],
+    procedureSteps: [
+      {
+        step: '1. 术前准备与麻醉（活髓必做）',
+        nurseAction: '准备用物 → 安置患者 → 准备麻药并抽好麻药 → 准备好漱口杯。',
+      },
+      {
+        step: '2. 高速开髓与探查',
+        nurseAction: '装好高速手机与球钻，备好探针；医生钻开髓腔后用棉球隔湿，递根管锉初步探通。',
+      },
+      {
+        step: '3. 冲洗与擦干',
+        nurseAction: '递生理盐水冲洗髓腔内的血水/坏死物，再用棉球擦拭干净。',
+      },
+      {
+        step: '4. 对症封药（活髓 vs 死髓分叉点！）',
+        nurseAction:
+          '活髓牙递「失活剂」；死髓牙递「CP（樟脑酚）」。放完药后先递干棉球覆盖保护，再递暂封膏封口。',
+      },
+      {
+        step: '5. 递湿棉球收尾（高频必考细节！）',
+        nurseAction:
+          '最后递湿棉球！原因有两个：① 暂封膏遇水加速表面固化；② 用湿棉球压平暂封膏不粘器械，边缘更密合。',
+      },
+    ],
+    postOpCare: [
+      '如果封了失活剂，务必叮嘱患者严格按预约时间复诊取药（一般 7-14 天左右，视失活剂种类而定），切勿逾期不来导致化学性根尖周炎或牙龈坏死。',
+      '暂封膏完全变硬需要 30-60 分钟，叮嘱患者 1-2 小时内不要用患侧咀嚼或刷牙。',
+    ],
+    pitfalls: [
+      '千万不要把活髓封的“失活剂”和死髓封的“CP（樟脑酚）”拿混，递药前先听清医生判断或看病历诊断。',
+      '暂封膏放完后如果递干棉球去压容易粘连带出暂封膏，一定要递“微湿棉球”轻压塑形。',
+    ],
+    tags: ['开髓准备', '活髓', '死髓', '失活剂', 'CP樟脑酚', '暂封膏', '手写笔记'],
+    images: ['./uploads/img_1020.jpg'],
+    createdAt: '2026-12-14T22:50:00Z',
+  },
+  {
     id: 'know-overview',
     categoryId: 'basics',
     title: '口腔科治疗与手术全景记忆法（修房子模型）',
@@ -452,6 +548,49 @@ export const INITIAL_KNOWLEDGE: KnowledgeItem[] = [
 
 export const INITIAL_TRAYS: TraySetup[] = [
   {
+    id: 'tray-clinic-rct-full',
+    categoryId: 'endodontics',
+    title: '诊室实战：根备 + 根充 + 树脂封闭全套备台',
+    scenario: '按手写笔记整理的一站式根管预备、iRoot SP 根充与冠方补牙台面',
+    items: [
+      { id: 'tcf-1', name: '口镜、探针、镊子 + 裂钻（打开封口）', group: '基础盘', usage: '检查、环形打开暂封口、勾取并夹走封药', required: true },
+      { id: 'tcf-2', name: '根测仪唇钩 + C+ 锉', group: '专用器械', usage: '疏通根管并测定工作长度', required: true },
+      { id: 'tcf-3', name: '机扩锉全套：通道锉、开口锉（按需）、2004、2504、3004、3504 / 3006', group: '专用器械', usage: '由细到粗逐级成型根管', required: true },
+      { id: 'tcf-4', name: '次氯酸钠冲洗液 + 生理盐水 + 吸唾管 + 擦锉纱布', group: '耗材与药品', usage: '“一锉一冲一擦”化学冲洗与擦拭碎屑', required: true },
+      { id: 'tcf-5', name: '隔湿棉球 + 吸潮纸尖 + 常规纸尖 + 对应牙胶尖 + 剪刀', group: '耗材与药品', usage: '隔湿干燥根管、试尖与修剪长度', required: true },
+      { id: 'tcf-6', name: 'iRoot SP 根充糊剂（递前先挤通畅）', alias: 'SP', group: '耗材与药品', usage: '生物陶瓷根管封闭糊剂', required: true },
+      { id: 'tcf-7', name: '携热器 + 垂直加压器', group: '专用器械', usage: '烫断多余牙胶尖并垂直压实根管口', required: true },
+      { id: 'tcf-8', name: '磷酸酸蚀剂 + 八代粘接剂 + 小毛刷 + 光固化灯', group: '耗材与药品', usage: '酸蚀 15-30s 后涂布两层粘接剂并光照', required: true },
+      { id: 'tcf-9', name: 'F03（流体树脂）+ 玛吉（膏体树脂）+ 树脂填充器', group: '耗材与药品', usage: 'F03 垫底封根管口，玛吉膏体恢复牙体形态', required: true },
+      { id: 'tcf-10', name: '圆抛 + 咬合纸', group: '专用器械', usage: '表面抛光与调颌检查高点', required: true },
+    ],
+    prepTips: [
+      '机扩锉按顺序摆成一排：通道锉 → 开口锉 → 2004 → 2504 → 3004 → 3504/3006，换锉不手忙脚乱。',
+      '递 iRoot SP 之前，先在纱布上轻轻试挤一点确认针头通畅。',
+      '携热器烫断牙胶瞬间立刻拿镊子接走切段，紧接着递垂直加压器。',
+    ],
+    createdAt: '2026-12-14T22:50:00Z',
+  },
+  {
+    id: 'tray-clinic-pulp-open',
+    categoryId: 'endodontics',
+    title: '诊室实战：开髓封药备台（活髓 / 死髓）',
+    scenario: '按手写笔记整理的初次开髓就诊台面',
+    items: [
+      { id: 'tpo-1', name: '口镜、探针、镊子 + 漱口杯', group: '基础盘', usage: '基础检查与患者含漱', required: true },
+      { id: 'tpo-2', name: '局部麻醉药 + 注射器（活髓牙必配，提前抽好）', group: '耗材与药品', usage: '活髓牙无痛开髓', required: false },
+      { id: 'tpo-3', name: '高速手机 + 球钻 + 根管锉', group: '专用器械', usage: '开髓揭顶与探查根管口', required: true },
+      { id: 'tpo-4', name: '生理盐水冲洗液 + 隔湿/擦拭棉球', group: '耗材与药品', usage: '隔湿、冲洗髓腔血水与擦干', required: true },
+      { id: 'tpo-5', name: '失活剂（活髓用） / CP 樟脑酚（死髓用）', group: '耗材与药品', usage: '活髓封失活剂杀神经；死髓封 CP 消毒止痛', required: true },
+      { id: 'tpo-6', name: '干棉球 + 暂封膏 + 湿棉球', group: '耗材与药品', usage: '干棉球盖药 → 暂封膏封口 → 湿棉球压平促固化', required: true },
+    ],
+    prepTips: [
+      '提前听清楚是活髓还是死髓：活髓要抽麻药+备失活剂，死髓改备 CP（樟脑酚）。',
+      '记住最后收尾顺序：封药 → 干棉球 → 暂封膏 → 湿棉球（最后一定是湿棉球！）。',
+    ],
+    createdAt: '2026-12-14T22:50:00Z',
+  },
+  {
     id: 'tray-exam',
     categoryId: 'basics',
     title: '初诊 / 常规口腔检查基础盘',
@@ -657,6 +796,129 @@ export const INITIAL_INSTRUMENTS: InstrumentItem[] = [
 ]
 
 export const INITIAL_QUESTIONS: QuizQuestion[] = [
+  {
+    id: 'q-note-1',
+    categoryId: 'endodontics',
+    type: 'single',
+    question: '在根管预备机扩过程中，医生依次使用 2004 → 2504 → 3004 → 3504（或 3006）机扩锉，其中“2504”代表什么含义？',
+    options: [
+      '25mm 长度、04 号品牌',
+      '尖端直径 0.25mm（25#）、04 锥度（4%）',
+      '转速 250 转、扭矩 4N',
+      '仅用于左上 4 号牙（24）和 5 号牙（25）',
+    ],
+    answer: [1],
+    explanation: '机扩锉四位数字中，前两位代表尖端直径（20=0.20mm、25=0.25mm、30=0.30mm、35=0.35mm），后两位代表锥度（04=4% 锥度，06=6% 锥度）。',
+    relatedPoint: '根备机扩锉型号识别',
+    difficulty: '入门',
+  },
+  {
+    id: 'q-note-2',
+    categoryId: 'endodontics',
+    type: 'single',
+    question: '根管预备每换一根机扩锉时，护士最核心的循环配合节拍是？',
+    options: [
+      '直接换下一号锉，全部扩完再统一冲洗一次',
+      '递次氯酸钠 → 装下一号锉 → 纱布擦锉 → 盐水冲洗 → 吸唾',
+      '先涂八代粘接剂 → 再换锉 → 光固化灯照射',
+      '每换一根锉就放一次暂封膏',
+    ],
+    answer: [1],
+    explanation: '遵循“一锉一冲一擦”节拍：递次氯酸钠溶解碎屑、换装下一号锉、扩完用纱布擦干净锉上碎屑、盐水冲洗并吸唾，能大幅降低断针和根管堵塞风险。',
+    relatedPoint: '根备“一锉一冲一擦”循环',
+    difficulty: '入门',
+  },
+  {
+    id: 'q-note-3',
+    categoryId: 'endodontics',
+    type: 'single',
+    question: '根管充填阶段，护士把 SP（iRoot SP 生物陶瓷根充糊剂）递给医生之前，必须先做一个什么关键动作？',
+    options: [
+      '放进光固化灯下照 20 秒',
+      '先轻轻挤压测试确认针头通畅',
+      '用次氯酸钠浸泡针头',
+      '用火烤热针头',
+    ],
+    answer: [1],
+    explanation: 'iRoot SP 遇潮气容易在针头处轻微干结堵塞，递给医生前先在纱布上轻挤确认通畅，可避免医生在口内挤不动或突然爆挤过多。',
+    relatedPoint: 'iRoot SP 根充糊剂配合',
+    difficulty: '常用',
+  },
+  {
+    id: 'q-note-4',
+    categoryId: 'endodontics',
+    type: 'single',
+    question: '根管充填时，医生用“携热器”烫断多余牙胶尖后，护士紧接着需要依次递上哪两样器械？',
+    options: [
+      '裂钻 → C+ 锉',
+      '镊子（夹走切段部分）→ 垂直加压器（压实）',
+      '咬合纸 → 圆抛',
+      '磷酸酸蚀剂 → 漱口杯',
+    ],
+    answer: [1],
+    explanation: '携热器切断牙胶尖后，先用镊子迅速夹走切下来的牙胶段，紧接着递垂直加压器趁热垂直压实根管口牙胶，再用小棉球吸干多余糊剂。',
+    relatedPoint: '热牙胶切断与垂直加压配合',
+    difficulty: '常用',
+  },
+  {
+    id: 'q-note-5',
+    categoryId: 'endodontics',
+    type: 'single',
+    question: '根管充填完成后立刻做冠方树脂封闭，正确的材料递送顺序是？',
+    options: [
+      '玛吉膏体树脂 → 酸蚀剂 → 八代粘接剂 → F03 流体树脂',
+      '酸蚀剂（15-30s）→ 冲洗吸唾 → 八代粘接剂+光照 → F03 流体树脂+光照 → 玛吉膏体树脂+光照 → 圆抛 → 咬合纸',
+      'F03 流体树脂 → 酸蚀剂 → 咬合纸 → 八代粘接剂',
+      '直接涂八代粘接剂后就放咬合纸调颌',
+    ],
+    answer: [1],
+    explanation: '标准冠方树脂封闭顺序：磷酸酸蚀 15-30s → 冲洗吸唾 → 八代粘接剂（可涂两遍）光照 → F03 流体树脂垫底封闭根管口并光照 → 玛吉膏体树脂塑形光照 → 圆抛修形 → 咬合纸调颌。',
+    relatedPoint: '根充后冠方树脂封闭流程',
+    difficulty: '常用',
+  },
+  {
+    id: 'q-note-6',
+    categoryId: 'endodontics',
+    type: 'single',
+    question: '开髓封药时，关于“活髓牙”与“死髓牙”的封药区别，哪项是正确的？',
+    options: [
+      '活髓牙封失活剂（需先打麻药），死髓牙封 CP（樟脑酚）',
+      '活髓牙封 CP，死髓牙封失活剂',
+      '活髓牙和死髓牙都只需要封湿棉球',
+      '死髓牙必须先封失活剂把神经杀死',
+    ],
+    answer: [0],
+    explanation: '活髓牙神经仍有活力，需要打麻药开髓并封失活剂使牙髓失活；死髓牙神经已坏死，无需失活剂，改封 CP（樟脑酚）棉球进行消毒止痛。',
+    relatedPoint: '活髓失活剂 vs 死髓 CP',
+    difficulty: '入门',
+  },
+  {
+    id: 'q-note-7',
+    categoryId: 'endodontics',
+    type: 'single',
+    question: '开髓封药的最后一步，递完“暂封膏”之后，为什么还要再递一个“湿棉球”？',
+    options: [
+      '用来把刚放进去的暂封膏全部擦掉',
+      '暂封膏遇水加速硬化，且用湿棉球按压塑形不粘器械、边缘更密合',
+      '给患者擦脸用',
+      '替代失活剂发挥杀神经作用',
+    ],
+    answer: [1],
+    explanation: '水门汀类暂封膏遇水固化，用微湿棉球轻压既不粘器械带出暂封膏，又能压实边缘并促进表面硬化。',
+    relatedPoint: '暂封膏收尾配合细节',
+    difficulty: '入门',
+  },
+  {
+    id: 'q-note-8',
+    categoryId: 'endodontics',
+    type: 'boolean',
+    question: '根备开始时，使用裂钻环形打开上次的暂封口后，可以用探针勾出里面的封药再用镊子夹取，并配合生理盐水冲洗与吸唾。',
+    options: ['正确', '错误'],
+    answer: [0],
+    explanation: '这是复诊去暂封的标准顺手动作：裂钻去暂封 → 探针勾出封药棉球 → 镊子夹走 → 生理盐水冲洗并吸唾，保持术区清晰再测根长。',
+    relatedPoint: '根备开场去暂封配合',
+    difficulty: '入门',
+  },
   {
     id: 'q-1',
     categoryId: 'basics',
@@ -881,6 +1143,28 @@ export const INITIAL_QUESTIONS: QuizQuestion[] = [
 
 export const INITIAL_NOTES: StudyNote[] = [
   {
+    id: 'note-handwritten-rct-prep-fill',
+    categoryId: 'endodontics',
+    title: '手写笔记 1：根备根充全流程（原图 + 文字版 + 速记拆解）',
+    content:
+      '【手写原文整理】\n准备用物 → 安置患者 → 递口镜、镊子 → 裂钻环形打开封口 → 探针勾出封药 → 镊子夹取 → 盐水冲 → 吸唾 → 上唇钩 → 夹 C+ 锉 → 测长度 → 【循环：递次氯 → 装锉 → 纱布擦 → 盐水冲 → 吸唾】（锉序：通道锉 → 开口锉[非必要] → 2004 成型锉 → 2504 → 3004 → 3504/3006）→ 镊子夹隔湿棉球 → 再一个棉球 → 交替给吸潮纸尖、试尖（可能需要剪刀）→ SP（先挤压通畅）→ 给常规纸尖 → 牙胶尖按长度 → 剪刀（非必要，前面已剪过）→ 携热器 → 镊子夹走切段部分 → 垂直加压器 → 小棉球吸干 → 磷酸酸蚀剂（15-30s）→ 递探针 → 冲洗 → 吸唾 → 小毛刷八代粘接剂 → 再递粘接剂 → 光固化灯 → F03（流体树脂）→ 探针 → 光固化灯 → 填充器 → 玛吉（膏体树脂）→ 光固化灯 → 镊子 → 圆抛 → 吸唾 → 咬合纸。\n\n【通俗记忆法】\n分成 4 块背最轻松：① 开封测长（裂钻+探针+C+锉测长）；② 机扩循环（记住“递次氯-装锉-擦锉-盐水冲-吸唾”，按 通道→开口→2004→2504→3004→3504/3006 升级）；③ SP 根充（吸潮试尖→SP 先挤通畅→牙胶→携热切段→镊子夹走→垂直加压）；④ 树脂封顶（酸蚀→八代粘接×2→F03 流体→玛吉膏体→圆抛→咬合纸）。',
+    tags: ['根备根充', '手写原图', 'iRoot SP', '机扩顺序', 'F03', '玛吉'],
+    images: ['./uploads/img_1019.jpg'],
+    createdAt: '2026-12-14T22:50:00Z',
+    updatedAt: '2026-12-14T22:50:00Z',
+  },
+  {
+    id: 'note-handwritten-pulp-open',
+    categoryId: 'endodontics',
+    title: '手写笔记 2：开髓准备（活髓失活剂 vs 死髓 CP）',
+    content:
+      '【手写原文整理】\n开髓准备（活髓）：准备用物 → 安置患者 → 准备麻药 → 抽麻药 → 准备漱口杯 → 准备高速手机 / 球钻（探针）→ 棉球隔湿 → 根管锉 → 递生理盐水 → 棉球擦拭 → 递失活剂（若为死髓则改递 CP 樟脑酚）→ 递干棉球 → 递暂封膏 → 递湿棉球。\n\n【通俗记忆法】\n1. 活髓 = 神经活的会痛 → 抽麻药 + 封「失活剂」；死髓 = 神经已坏死发炎 → 封「CP（樟脑酚）」消毒。\n2. 收尾三件套：干棉球盖药 → 暂封膏封口 → 湿棉球压平（湿棉球不粘且能让暂封膏更快变硬！）。',
+    tags: ['开髓准备', '手写原图', '活髓失活剂', '死髓CP', '湿棉球'],
+    images: ['./uploads/img_1020.jpg'],
+    createdAt: '2026-12-14T22:50:00Z',
+    updatedAt: '2026-12-14T22:50:00Z',
+  },
+  {
     id: 'note-welcome',
     categoryId: 'basics',
     title: '诊室跟台第一周笔记模板（可点右上角随时新增照片和笔记）',
@@ -932,7 +1216,7 @@ export function mergeWithSeedDataset(saved: Partial<AppDataset> | null): AppData
     instruments: mergeById(seed.instruments, saved.instruments),
     questions: mergeById(seed.questions, saved.questions),
     wrongRecords: saved.wrongRecords ?? {},
-    notes: saved.notes && saved.notes.length > 0 ? saved.notes : seed.notes,
+    notes: mergeById(seed.notes, saved.notes),
     progress: {
       ...seed.progress,
       ...(saved.progress ?? {}),
