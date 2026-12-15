@@ -18,8 +18,8 @@ export function PhoneLoginScreen({
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
     const digits = phone.replace(/\D/g, '')
-    if (digits.length < 6) {
-      setError('请输入正确的手机号（用于识别和同步你的个人学习记录）')
+    if (digits.length !== 4) {
+      setError('请输入 4 位数字的手机尾号（用于识别和同步你的个人学习记录）')
       return
     }
     setError('')
@@ -40,22 +40,22 @@ export function PhoneLoginScreen({
         <form onSubmit={handleSubmit} className="mt-6 space-y-4">
           <div>
             <label className="block text-xs font-semibold text-slate-700">
-              输入手机号登录
+              输入手机尾号后四位登录
             </label>
             <div className="relative mt-1.5">
               <Smartphone className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-400" />
               <input
                 type="tel"
                 inputMode="numeric"
-                autoComplete="tel"
+                maxLength={4}
                 required
                 value={phone}
                 onChange={(e) => {
-                  setPhone(e.target.value)
+                  setPhone(e.target.value.replace(/\D/g, '').slice(0, 4))
                   if (error) setError('')
                 }}
-                placeholder="请输入 11 位手机号"
-                className="w-full rounded-xl border border-slate-200 bg-slate-50 py-3 pr-4 pl-10 text-sm font-medium outline-none transition focus:border-teal-500 focus:bg-white focus:ring-2 focus:ring-teal-500/20"
+                placeholder="请输入 4 位手机尾号"
+                className="w-full rounded-xl border border-slate-200 bg-slate-50 py-3 pr-4 pl-10 text-sm font-medium tracking-widest outline-none transition focus:border-teal-500 focus:bg-white focus:ring-2 focus:ring-teal-500/20"
               />
             </div>
             {error && <p className="mt-1.5 text-xs text-rose-600">{error}</p>}
@@ -74,7 +74,7 @@ export function PhoneLoginScreen({
           <Cloud className={`h-3.5 w-3.5 ${hasCloudSync ? 'text-teal-600' : 'text-slate-400'}`} />
           <span>
             {hasCloudSync
-              ? '已自动接入云端同步，换设备输同一手机号即可同步进度'
+              ? '已自动接入云端同步，换设备输同一手机尾号即可同步进度'
               : '当前为本地存储模式，学习记录自动保存在本机'}
           </span>
         </div>

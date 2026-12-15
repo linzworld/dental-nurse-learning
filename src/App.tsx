@@ -398,7 +398,12 @@ export function App() {
   }
 
   const activeWrongCount = Object.values(dataset.wrongRecords).filter((r) => !r.mastered).length
-  const maskedPhone = phone.length >= 7 ? `${phone.slice(0, 3)}****${phone.slice(-4)}` : phone
+  const maskedPhone =
+    phone.length === 4
+      ? `尾号 ${phone}`
+      : phone.length >= 7
+        ? `${phone.slice(0, 3)}****${phone.slice(-4)}`
+        : phone
 
   if (!phone) {
     return (
