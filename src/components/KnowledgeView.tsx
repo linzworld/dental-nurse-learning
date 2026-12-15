@@ -4,10 +4,12 @@ import {
   Bookmark,
   ChevronDown,
   ChevronUp,
+  Image as ImageIcon,
   Plus,
   Search,
   Stethoscope,
   X,
+  ZoomIn,
 } from 'lucide-react'
 import { CATEGORIES, CATEGORY_MAP } from '../data/seedContent'
 import type { CategoryId, KnowledgeItem } from '../types/dental'
@@ -32,6 +34,7 @@ export function KnowledgeView({
   const [onlyBookmarked, setOnlyBookmarked] = useState(false)
   const [expandedId, setExpandedId] = useState<string | null>(items[0]?.id ?? null)
   const [showAddModal, setShowAddModal] = useState(false)
+  const [previewImage, setPreviewImage] = useState<{ src: string; title: string } | null>(null)
 
   // 新增表单状态
   const [formCategory, setFormCategory] = useState<CategoryId>('endodontics')
@@ -232,6 +235,12 @@ export function KnowledgeView({
                           自定义
                         </span>
                       )}
+                      {item.images && item.images.length > 0 && (
+                        <span className="inline-flex items-center gap-1 rounded-md bg-emerald-50 px-2 py-0.5 text-[11px] font-medium text-emerald-700">
+                          <ImageIcon className="h-3 w-3" />
+                          含图解
+                        </span>
+                      )}
                     </div>
                     <h2 className="mt-2 text-base font-bold text-slate-900 sm:text-lg">
                       {item.title}
@@ -267,6 +276,36 @@ export function KnowledgeView({
 
                 {isOpen && (
                   <div className="space-y-4 border-t border-slate-100 bg-slate-50/50 p-4 sm:p-5">
+                    {item.images && item.images.length > 0 && (
+                      <div className="space-y-2">
+                        <h3 className="flex items-center gap-1.5 text-xs font-bold tracking-wide text-teal-700 uppercase">
+                          <ImageIcon className="h-3.5 w-3.5" />
+                          配台高清图解（点击放大）
+                        </h3>
+                        <div className="grid grid-cols-1 gap-3">
+                          {item.images.map((src, idx) => (
+                            <button
+                              key={idx}
+                              type="button"
+                              onClick={() => setPreviewImage({ src, title: item.title })}
+                              className="group relative block overflow-hidden rounded-xl border border-slate-200 bg-white text-left shadow-xs transition hover:border-teal-300"
+                            >
+                              <img
+                                src={src}
+                                alt={item.title}
+                                loading="lazy"
+                                className="w-full object-contain"
+                              />
+                              <span className="absolute right-3 bottom-3 inline-flex items-center gap-1 rounded-lg bg-slate-900/75 px-2.5 py-1 text-xs font-semibold text-white backdrop-blur-xs transition group-hover:bg-teal-600">
+                                <ZoomIn className="h-3.5 w-3.5" />
+                                点击全屏查看
+                              </span>
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+
                     {item.indications.length > 0 && (
                       <div>
                         <h3 className="text-xs font-bold tracking-wide text-slate-500 uppercase">
@@ -344,6 +383,39 @@ export function KnowledgeView({
               </article>
             )
           })}
+        </div>
+      )}
+
+      {/* 知识图解全屏预览 */}
+      {previewImage && (
+        <div
+          className="fixed inset-0 z-50 flex flex-col bg-slate-950/92 p-3 sm:p-6"
+          onClick={() => setPreviewImage(null)}
+        >
+          <div
+            className="mx-auto flex w-full max-w-6xl items-center justify-between gap-3 pb-3 text-white"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="truncate text-sm font-bold sm:text-base">{previewImage.title}</div>
+            <button
+              type="button"
+              onClick={() => setPreviewImage(null)}
+              className="shrink-0 rounded-xl bg-white/10 p-2 text-white transition hover:bg-white/20"
+              aria-label="关闭大图"
+            >
+              <X className="h-5 w-5" />
+            </button>
+          </div>
+          <div
+            className="mx-auto flex min-h-0 w-full max-w-6xl flex-1 items-center justify-center"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <img
+              src={previewImage.src}
+              alt={previewImage.title}
+              className="max-h-full max-w-full rounded-xl object-contain shadow-2xl"
+            />
+          </div>
         </div>
       )}
 

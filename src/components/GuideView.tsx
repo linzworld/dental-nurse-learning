@@ -1,10 +1,15 @@
-import { useState } from 'react'
-import { ArrowRight, CheckCircle2, Circle, Clock, Lightbulb } from 'lucide-react'
+import { useEffect, useState } from 'react'
+import { ArrowRight, CheckCircle2, Circle, Clock, Compass, Images, Lightbulb } from 'lucide-react'
 import { STUDY_ROADMAP } from '../data/seedContent'
+import { VISUAL_GUIDES } from '../data/visualGuides'
 import type { CategoryId } from '../types/dental'
+import { VisualGuideGallery } from './VisualGuideGallery'
+
+export type GuideSubTab = 'visual' | 'roadmap'
 
 interface GuideViewProps {
   completedStepIds: string[]
+  initialSubTab?: GuideSubTab
   onToggleStep: (stepId: string) => void
   onGoToCategory: (categoryId: CategoryId) => void
 }
@@ -29,10 +34,16 @@ const QUADRANT_INFO: Record<number, { label: string; isPrimary: boolean }> = {
 
 export function GuideView({
   completedStepIds,
+  initialSubTab = 'visual',
   onToggleStep,
   onGoToCategory,
 }: GuideViewProps) {
+  const [subTab, setSubTab] = useState<GuideSubTab>(initialSubTab)
   const [selectedTooth, setSelectedTooth] = useState<string>('26')
+
+  useEffect(() => {
+    setSubTab(initialSubTab)
+  }, [initialSubTab])
 
   const progressPct = Math.round((completedStepIds.length / STUDY_ROADMAP.length) * 100)
 
@@ -43,7 +54,39 @@ export function GuideView({
 
   return (
     <div className="space-y-6">
-      {/* 顶部进度卡片 */}
+      {/* 子模式切换：高清配台图谱 vs 上手攻略 */}
+      <div className="inline-flex w-full rounded-2xl border border-slate-200/80 bg-white p-1.5 shadow-xs sm:w-auto">
+        <button
+          type="button"
+          onClick={() => setSubTab('visual')}
+          className={`inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl px-4 py-2 text-sm font-semibold transition sm:flex-initial ${
+            subTab === 'visual'
+              ? 'bg-teal-600 text-white shadow-xs'
+              : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
+          }`}
+        >
+          <Images className="h-4 w-4" />
+          高清配台图谱（{VISUAL_GUIDES.length} 张）
+        </button>
+        <button
+          type="button"
+          onClick={() => setSubTab('roadmap')}
+          className={`inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl px-4 py-2 text-sm font-semibold transition sm:flex-initial ${
+            subTab === 'roadmap'
+              ? 'bg-teal-600 text-white shadow-xs'
+              : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
+          }`}
+        >
+          <Compass className="h-4 w-4" />
+          上手攻略 & FDI 牙位
+        </button>
+      </div>
+
+      {subTab === 'visual' ? (
+        <VisualGuideGallery onGoToCategory={onGoToCategory} />
+      ) : (
+        <>
+          {/* 顶部进度卡片 */}
       <div className="rounded-2xl border border-slate-200/80 bg-white p-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
@@ -273,6 +316,8 @@ export function GuideView({
           )
         })}
       </div>
+        </>
+      )}
     </div>
   )
 }

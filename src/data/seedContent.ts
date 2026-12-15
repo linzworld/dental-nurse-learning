@@ -186,6 +186,34 @@ export const STUDY_ROADMAP: StudyStep[] = [
 
 export const INITIAL_KNOWLEDGE: KnowledgeItem[] = [
   {
+    id: 'know-overview',
+    categoryId: 'basics',
+    title: '口腔科治疗与手术全景记忆法（修房子模型）',
+    subtitle: 'Dental Treatments & Surgeries Overview',
+    difficulty: '入门',
+    summary: '把口腔类比为“房子（牙齿）+ 地基（牙周/牙槽骨）+ 院子（颌面）”，按六字真言「防、补、抽、刮、排、拔种」快速记住全部常见治疗与手术。',
+    indications: [
+      '记忆锚点 1（六字真言）：防（洗牙/涂氟/窝沟封闭）→ 补（树脂/嵌体/贴面/牙冠）→ 抽（根管/根尖手术）→ 刮（龈下刮治/翻瓣/植骨）→ 排（正畸/正颌）→ 拔种（拔牙/种植/上颌窦提升）。',
+      '记忆锚点 2（由浅入深升级规律）：很多手术就是常规治疗搞不定时的“切开升级版”（根管→显微根尖手术、刮治→牙周翻瓣术、正畸→正颌手术、种牙→植骨/上颌窦提升）。',
+      '记忆锚点 3（易混词对比）：正畸调牙、正颌调骨；牙冠戴头盔、贴面贴瓷砖、嵌体拼乐高；洗牙洗龈上、刮治刮龈下。',
+    ],
+    procedureSteps: [
+      { step: '1. 保养与预防（防）', nurseAction: '洗牙、涂氟、窝沟封闭；核心配台是全程跟吸防呛水与隔湿。' },
+      { step: '2. 牙体与牙髓（补/抽）', nurseAction: '补牙记「磨酸粘照填照调」；根管记 ISO 色标「白黄红蓝绿黑（15-40号）」。' },
+      { step: '3. 牙周与修复（刮/修）', nurseAction: '刮治备冲洗液与牙周药；修复取模与粘接严格计时，固化后清余胶。' },
+      { step: '4. 外科与种植（拔/种/切）', nurseAction: '拔牙按时间轴「麻切分挺钳刮缝」摆台；种植严守无菌分区，钻针从小到大逐级递。' },
+    ],
+    postOpCare: [
+      '建议新人随身带小本子，专门记录自己主跟医生的常用车针、粘接剂与摆台顺序。',
+    ],
+    pitfalls: [
+      '不要死记孤立名词，先搞清楚今天预约单属于 6 大模块中的哪一类，备台就不会漏大件。',
+    ],
+    tags: ['全景图谱', '记忆口诀', '新手必背', '修房子法'],
+    images: ['./guides/01-dental-overview-map.jpg'],
+    createdAt: '2026-01-01T07:00:00Z',
+  },
+  {
     id: 'know-fdi',
     categoryId: 'basics',
     title: 'FDI 牙位表示法与临床常用缩写',
@@ -236,6 +264,7 @@ export const INITIAL_KNOWLEDGE: KnowledgeItem[] = [
       '强吸不要直接压迫咽后壁，容易引起患者干呕。',
     ],
     tags: ['四手操作', '强弱吸', '跟台技巧'],
+    images: ['./guides/02-basic-tray-four-handed.jpg'],
     createdAt: '2026-01-02T08:00:00Z',
   },
   {
@@ -267,6 +296,7 @@ export const INITIAL_KNOWLEDGE: KnowledgeItem[] = [
       '光固化时提醒灯头尽量贴近但不碰触未固化树脂。',
     ],
     tags: ['补牙', '树脂充填', '高频项目'],
+    images: ['./guides/03-filling-workflow.jpg'],
     createdAt: '2026-01-03T08:00:00Z',
   },
   {
@@ -295,7 +325,8 @@ export const INITIAL_KNOWLEDGE: KnowledgeItem[] = [
       '次氯酸钠（NaClO）具有强漂白和刺激性，严禁滴到患者衣物和皮肤上，冲洗时强吸紧贴洞口。',
       '机扩锉和手用锉每次递出前确认硅胶止动片位置，使用后及时用酒精棉球擦净碎屑。',
     ],
-    tags: ['根管治疗', 'RCT', '橡皮障', '次氯酸钠'],
+    tags: ['根管治疗', 'RCT', '橡皮障', '次氯酸钠', 'ISO色标'],
+    images: ['./guides/04-root-canal-iso-guide.jpg'],
     createdAt: '2026-01-04T08:00:00Z',
   },
   {
@@ -324,7 +355,8 @@ export const INITIAL_KNOWLEDGE: KnowledgeItem[] = [
       '喷砂时务必给患者盖好眼部或戴护目镜，防止喷砂粉进入眼睛。',
       '超声洁牙工作尖必须使用扳手拧紧，且用完严格高压灭菌。',
     ],
-    tags: ['洗牙', '洁治', '抛光', '入门必会'],
+    tags: ['洗牙', '洁治', '龈下刮治', '抛光', '入门必会'],
+    images: ['./guides/07-periodontal-scaling-guide.jpg'],
     createdAt: '2026-01-05T08:00:00Z',
   },
   {
@@ -353,6 +385,7 @@ export const INITIAL_KNOWLEDGE: KnowledgeItem[] = [
       '技工单上务必核对：患者姓名、牙位、材料（全瓷/氧化锆）、色号、咬合记录及交货日期。',
     ],
     tags: ['全冠修复', '备牙', '排龈', '硅橡胶', '临时冠'],
+    images: ['./guides/06-crown-restoration-workflow.jpg'],
     createdAt: '2026-01-06T08:00:00Z',
   },
   {
@@ -382,7 +415,38 @@ export const INITIAL_KNOWLEDGE: KnowledgeItem[] = [
       '拔牙后 24 小时内痰中带少量血丝正常；若吐出大块鲜红血凝块或持续涌血需立即回诊处理。',
     ],
     tags: ['拔牙', '智齿', '外科配合', '术后医嘱'],
+    images: ['./guides/05-extraction-tray-setup.jpg'],
     createdAt: '2026-01-07T08:00:00Z',
+  },
+  {
+    id: 'know-implant',
+    categoryId: 'surgery',
+    title: '种植牙一期手术：无菌分区与逐级备洞配台',
+    subtitle: 'Dental Implant Stage-1 Surgery',
+    difficulty: '进阶',
+    summary: '口腔外科高价值手术，核心要求是严格无菌分区（器械护士 vs 巡回护士分工）以及按种植工具盒钻针直径从小到大逐级备洞。',
+    indications: [
+      '单颗、多颗或全口牙列缺损种植修复',
+      '骨量不足时常同期配合骨增量（GBR 植骨粉/骨膜）或上颌窦提升术',
+    ],
+    procedureSteps: [
+      { step: '1. 术前无菌铺巾与分区', nurseAction: '严格划分无菌区（器械护士戴无菌手套，绝不碰灯柄与机箱）与有菌区（巡回护士负责调种植机转速/扭矩、拆无菌包装）。' },
+      { step: '2. 局麻、切开与翻瓣', nurseAction: '递 15# 手术刀片、骨膜剥离器，左手持拉钩稳稳暴露牙槽骨术野，右手强吸吸净渗血。' },
+      { step: '3. 先锋钻定位与逐级扩孔', nurseAction: '开启无菌生理盐水冷却冲洗，看清种植工具盒钻针直径刻度（如 2.0→2.8→3.5→4.0 mm），按序逐级递出并及时清理钻针骨屑。' },
+      { step: '4. 植入种植体与上螺丝', nurseAction: '巡回护士调低种植机转速并设定扭矩，器械护士递种植体携带器与扭矩扳手，备覆盖螺丝或愈合基台。' },
+      { step: '5. 按需植骨与严密缝合', nurseAction: '如需 GBR 提前调拌骨粉并备可吸收胶原骨膜，最后递持针器、缝线与剪刀，术后给患者冰袋冷敷。' },
+    ],
+    postOpCare: [
+      '咬纱布卷 30-40 分钟止血，24 小时内不刷牙不漱口、不吮吸创口、不剧烈运动。',
+      '术后 48 小时内间断冰敷消肿，遵医嘱按时服药（抗生素/止痛药），7-10 天拆线。',
+    ],
+    pitfalls: [
+      '器械护士一旦戴上无菌手套，绝对不能触碰治疗台灯柄、种植机按键或未消毒物品，否则必须立即更换手套。',
+      '备洞全程必须保证无菌生理盐水冷却通畅，防止骨灼伤导致种植体骨结合失败。',
+    ],
+    tags: ['种植牙', '无菌分区', '逐级备洞', 'GBR植骨'],
+    images: ['./guides/08-implant-surgery-setup.jpg'],
+    createdAt: '2026-01-08T08:00:00Z',
   },
 ]
 
@@ -486,6 +550,26 @@ export const INITIAL_TRAYS: TraySetup[] = [
       '确认强吸管路通畅，外科吸唾头（细口金属/一次性外科吸头）提前接好。',
     ],
     createdAt: '2026-01-07T08:00:00Z',
+  },
+  {
+    id: 'tray-implant',
+    categoryId: 'surgery',
+    title: '种植牙一期植入手术无菌备台清单',
+    scenario: '单颗／多颗常规种植及同期 GBR 植骨手术',
+    items: [
+      { id: 'ti-1', name: '全套无菌手术衣、无菌铺巾、洞巾、无菌灯柄套与管路保护套', group: '防护与辅助', usage: '建立严格无菌手术区域', required: true },
+      { id: 'ti-2', name: '局麻注射器 + 15# 手术刀 + 骨膜剥离器 + 外科拉钩', group: '专用器械', usage: '局麻、切开翻瓣并充分暴露牙槽骨', required: true },
+      { id: 'ti-3', name: '种植机 + 种植弯手机 + 无菌冷却水管 + 500ml 生理盐水', group: '专用器械', usage: '控速控扭矩备洞与持续降温防骨灼伤', required: true },
+      { id: 'ti-4', name: '对应品牌种植工具盒（先锋钻、逐级扩孔钻、方向指示杆、扭矩扳手）', group: '专用器械', usage: '从小到大逐级备洞并拧入种植体', required: true },
+      { id: 'ti-5', name: '目标型号种植体 + 覆盖螺丝／愈合基台（巡回护士核对后递入）', group: '耗材与药品', usage: '植入颌骨并封闭种植体内部', required: true },
+      { id: 'ti-6', name: '骨粉 + 可吸收胶原骨膜 + 调拌碗（骨量不足时备用）', group: '耗材与药品', usage: '引导骨组织再生（GBR）', required: false },
+      { id: 'ti-7', name: '外科金属细吸头 + 持针器 + 无损伤缝线 + 组织剪 + 纱布冰袋', group: '基础盘', usage: '术中清晰吸引与术后严密缝合止血', required: true },
+    ],
+    prepTips: [
+      '术前与医生双重核对种植体品牌、直径、长度及患者 CBCT 影像，备好相近备选规格。',
+      '明确器械护士（无菌区）与巡回护士（有菌区）边界，切忌跨区触碰污染无菌台。',
+    ],
+    createdAt: '2026-01-08T08:00:00Z',
   },
 ]
 
@@ -835,12 +919,11 @@ export function mergeWithSeedDataset(saved: Partial<AppDataset> | null): AppData
   const seed = createInitialDataset()
   if (!saved) return seed
 
-  const mergeById = <T extends { id: string }>(base: T[], incoming?: T[]): T[] => {
+  const mergeById = <T extends { id: string; isCustom?: boolean }>(base: T[], incoming?: T[]): T[] => {
     if (!incoming || incoming.length === 0) return base
-    const map = new Map<string, T>()
-    for (const item of base) map.set(item.id, item)
-    for (const item of incoming) map.set(item.id, item)
-    return Array.from(map.values())
+    const baseIds = new Set(base.map((item) => item.id))
+    const customItems = incoming.filter((item) => item.isCustom || !baseIds.has(item.id))
+    return [...customItems, ...base]
   }
 
   return {

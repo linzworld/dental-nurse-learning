@@ -11,7 +11,7 @@ import {
   NotebookPen,
   Sparkles,
 } from 'lucide-react'
-import { GuideView } from './components/GuideView'
+import { GuideView, type GuideSubTab } from './components/GuideView'
 import { HomeView } from './components/HomeView'
 import { KnowledgeView } from './components/KnowledgeView'
 import { NotesView } from './components/NotesView'
@@ -58,6 +58,7 @@ const DEFAULT_GIST_ID = (import.meta.env.VITE_DEFAULT_GIST_ID as string | undefi
 export function App() {
   const [phone, setPhone] = useState<string>(() => loadSavedPhone())
   const [activeTab, setActiveTab] = useState<TabKey>('home')
+  const [guideSubTab, setGuideSubTab] = useState<GuideSubTab>('visual')
   const [knowledgeInitCategory, setKnowledgeInitCategory] = useState<CategoryId | 'all'>('all')
   const [dataset, setDataset] = useState<AppDataset>(() =>
     mergeWithSeedDataset(loadLocalDataset(loadSavedPhone()))
@@ -180,9 +181,12 @@ export function App() {
     }
   }
 
-  const handleNavigate = (tab: TabKey, categoryId?: CategoryId) => {
+  const handleNavigate = (tab: TabKey, categoryId?: CategoryId, nextGuideSubTab?: GuideSubTab) => {
     if (tab === 'knowledge') {
       setKnowledgeInitCategory(categoryId ?? 'all')
+    }
+    if (tab === 'guide' && nextGuideSubTab) {
+      setGuideSubTab(nextGuideSubTab)
     }
     setActiveTab(tab)
     window.scrollTo({ top: 0, behavior: 'smooth' })
@@ -519,6 +523,7 @@ export function App() {
         {activeTab === 'guide' && (
           <GuideView
             completedStepIds={dataset.progress.completedStepIds}
+            initialSubTab={guideSubTab}
             onToggleStep={handleToggleStep}
             onGoToCategory={(catId) => handleNavigate('knowledge', catId)}
           />
