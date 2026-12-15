@@ -20,7 +20,13 @@ function getGistFilename(phone: string): string {
 
 export function loadSavedPhone(): string {
   try {
-    return localStorage.getItem(PHONE_KEY) ?? ''
+    const saved = (localStorage.getItem(PHONE_KEY) ?? '').trim()
+    if (/^\d{4}$/.test(saved)) return saved
+    if (saved) {
+      localStorage.removeItem(PHONE_KEY)
+      localStorage.removeItem(getLocalStorageKey(saved))
+    }
+    return ''
   } catch {
     return ''
   }

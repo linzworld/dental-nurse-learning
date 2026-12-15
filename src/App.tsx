@@ -398,12 +398,7 @@ export function App() {
   }
 
   const activeWrongCount = Object.values(dataset.wrongRecords).filter((r) => !r.mastered).length
-  const maskedPhone =
-    phone.length === 4
-      ? `尾号 ${phone}`
-      : phone.length >= 7
-        ? `${phone.slice(0, 3)}****${phone.slice(-4)}`
-        : phone
+  const displaySuffix = `尾号 ${phone}`
 
   if (!phone) {
     return (
@@ -499,7 +494,7 @@ export function App() {
                 <CloudOff className="h-3.5 w-3.5 text-slate-400" />
               )}
               <span className="hidden sm:inline">
-                {maskedPhone}
+                {displaySuffix}
                 {gistConfig && syncStatus === 'syncing' ? ' · 同步中' : ''}
               </span>
             </button>
@@ -507,8 +502,8 @@ export function App() {
               type="button"
               onClick={handlePhoneLogout}
               className="rounded-xl p-1.5 text-slate-400 transition hover:bg-slate-100 hover:text-slate-700"
-              title="切换手机号"
-              aria-label="切换手机号"
+              title="切换尾号"
+              aria-label="切换尾号"
             >
               <LogOut className="h-4 w-4" />
             </button>
