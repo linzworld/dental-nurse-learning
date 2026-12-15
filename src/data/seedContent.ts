@@ -1164,17 +1164,6 @@ export const INITIAL_NOTES: StudyNote[] = [
     createdAt: '2026-12-14T22:50:00Z',
     updatedAt: '2026-12-14T22:50:00Z',
   },
-  {
-    id: 'note-welcome',
-    categoryId: 'basics',
-    title: '诊室跟台第一周笔记模板（可点右上角随时新增照片和笔记）',
-    content:
-      '1. 今天跟台看了 3 个补牙和 1 个根管开髓：\n- 补牙前先问医生是不是邻面洞，省得临时找豆瓣成型片手忙脚乱。\n- 医生用高速手机的时候，强吸放对侧同时用三用枪轻吹口镜，医生夸视野很清楚！\n2. 明天准备把诊室里常拿错的几种车针和排龈线拍成照片传到这里，随时翻看。',
-    tags: ['跟台心得', '新手笔记'],
-    images: [],
-    createdAt: '2026-01-08T09:00:00Z',
-    updatedAt: '2026-01-08T09:00:00Z',
-  },
 ]
 
 export const DEFAULT_PROGRESS: UserProgress = {

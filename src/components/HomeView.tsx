@@ -17,10 +17,9 @@ import type { GuideSubTab } from './GuideView'
 interface HomeViewProps {
   dataset: AppDataset
   onNavigate: (tab: TabKey, categoryId?: CategoryId, guideSubTab?: GuideSubTab) => void
-  onOpenAiImport: () => void
 }
 
-export function HomeView({ dataset, onNavigate, onOpenAiImport }: HomeViewProps) {
+export function HomeView({ dataset, onNavigate }: HomeViewProps) {
   const completedSteps = dataset.progress.completedStepIds.length
   const totalSteps = STUDY_ROADMAP.length
   const guidePercent = Math.round((completedSteps / totalSteps) * 100)
@@ -68,13 +67,6 @@ export function HomeView({ dataset, onNavigate, onOpenAiImport }: HomeViewProps)
             >
               开始刷题
               <ArrowRight className="h-4 w-4" />
-            </button>
-            <button
-              type="button"
-              onClick={onOpenAiImport}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-teal-500/30 px-3.5 py-2.5 text-sm font-medium text-white ring-1 ring-white/25 transition hover:bg-teal-500/50"
-            >
-              AI 素材导入
             </button>
           </div>
         </div>

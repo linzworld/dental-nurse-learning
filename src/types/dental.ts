@@ -143,12 +143,4 @@ export interface AppDataset {
   progress: UserProgress
 }
 
-export interface AiImportPack {
-  knowledge?: Omit<KnowledgeItem, 'id' | 'createdAt' | 'isCustom'>[]
-  trays?: Omit<TraySetup, 'id' | 'createdAt' | 'isCustom'>[]
-  instruments?: Omit<InstrumentItem, 'id' | 'createdAt' | 'isCustom'>[]
-  questions?: Omit<QuizQuestion, 'id' | 'isCustom'>[]
-  notes?: Omit<StudyNote, 'id' | 'createdAt' | 'updatedAt'>[]
-}
-
 export type TabKey = 'home' | 'guide' | 'knowledge' | 'tray' | 'quiz' | 'notes'

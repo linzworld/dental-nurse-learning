@@ -327,7 +327,7 @@ export function QuizAndWrongView({
 
           {!currentQuestion ? (
             <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center text-sm text-slate-500">
-              当前分类下还没有题目，点击右上角“录一道新题”或用 AI 批量导入题库。
+              当前分类下还没有题目，点击右上角“录一道新题”即可补充。
             </div>
           ) : (
             <div className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xs sm:p-6">

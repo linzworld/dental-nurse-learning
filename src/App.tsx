@@ -8,14 +8,13 @@ import {
   HelpCircle,
   Home,
   NotebookPen,
-  Sparkles,
 } from 'lucide-react'
-import { GuideView } from './components/GuideView'
+import { GuideView, type GuideSubTab } from './components/GuideView'
 import { HomeView } from './components/HomeView'
 import { KnowledgeView } from './components/KnowledgeView'
 import { NotesView } from './components/NotesView'
 import { QuizAndWrongView } from './components/QuizAndWrongView'
-import { AiImportModal, CloudSyncModal } from './components/SyncAndImportModal'
+import { CloudSyncModal } from './components/SyncAndImportModal'
 import { TrayAndInstrumentView } from './components/TrayAndInstrumentView'
 import { mergeWithSeedDataset } from './data/seedContent'
 import {
@@ -29,7 +28,6 @@ import {
   tryConsumeSyncConfigFromHash,
 } from './lib/storage'
 import type {
-  AiImportPack,
   AppDataset,
   CategoryId,
   InstrumentItem,
@@ -51,11 +49,11 @@ const NAV_ITEMS: { key: TabKey; label: string; icon: typeof Home }[] = [
 
 export function App() {
   const [activeTab, setActiveTab] = useState<TabKey>('home')
+  const [guideSubTab, setGuideSubTab] = useState<GuideSubTab>('visual')
   const [knowledgeInitCategory, setKnowledgeInitCategory] = useState<CategoryId | 'all'>('all')
   const [dataset, setDataset] = useState<AppDataset>(() =>
     mergeWithSeedDataset(loadLocalDataset())
   )
-  const [showAiImport, setShowAiImport] = useState(false)
   const [showCloudModal, setShowCloudModal] = useState(false)
 
   const [gistConfig, setGistConfig] = useState<GistSyncConfig | null>(() => {
@@ -157,9 +155,12 @@ export function App() {
     }
   }
 
-  const handleNavigate = (tab: TabKey, categoryId?: CategoryId) => {
+  const handleNavigate = (tab: TabKey, categoryId?: CategoryId, nextGuideSubTab?: GuideSubTab) => {
     if (tab === 'knowledge') {
       setKnowledgeInitCategory(categoryId ?? 'all')
+    }
+    if (tab === 'guide' && nextGuideSubTab) {
+      setGuideSubTab(nextGuideSubTab)
     }
     setActiveTab(tab)
     window.scrollTo({ top: 0, behavior: 'smooth' })
@@ -318,58 +319,6 @@ export function App() {
     }))
   }
 
-  const handleAiImport = (pack: AiImportPack) => {
-    const now = new Date().toISOString()
-    const newKnowledge: KnowledgeItem[] = (pack.knowledge ?? []).map((k, idx) => ({
-      ...k,
-      id: `know-ai-${Date.now()}-${idx}`,
-      createdAt: now,
-      isCustom: true,
-    }))
-    const newTrays: TraySetup[] = (pack.trays ?? []).map((t, idx) => ({
-      ...t,
-      id: `tray-ai-${Date.now()}-${idx}`,
-      createdAt: now,
-      isCustom: true,
-    }))
-    const newInstruments: InstrumentItem[] = (pack.instruments ?? []).map((ins, idx) => ({
-      ...ins,
-      id: `ins-ai-${Date.now()}-${idx}`,
-      createdAt: now,
-      isCustom: true,
-    }))
-    const newQuestions: QuizQuestion[] = (pack.questions ?? []).map((q, idx) => ({
-      ...q,
-      id: `q-ai-${Date.now()}-${idx}`,
-      isCustom: true,
-    }))
-    const newNotes: StudyNote[] = (pack.notes ?? []).map((n, idx) => ({
-      ...n,
-      id: `note-ai-${Date.now()}-${idx}`,
-      createdAt: now,
-      updatedAt: now,
-    }))
-
-    const addedCount =
-      newKnowledge.length +
-      newTrays.length +
-      newInstruments.length +
-      newQuestions.length +
-      newNotes.length
-
-    if (addedCount > 0) {
-      setDataset((prev) => ({
-        ...prev,
-        knowledge: [...newKnowledge, ...prev.knowledge],
-        trays: [...newTrays, ...prev.trays],
-        instruments: [...newInstruments, ...prev.instruments],
-        questions: [...newQuestions, ...prev.questions],
-        notes: [...newNotes, ...prev.notes],
-      }))
-    }
-    return { addedCount }
-  }
-
   const activeWrongCount = Object.values(dataset.wrongRecords).filter((r) => !r.mastered).length
 
   return (
@@ -420,14 +369,6 @@ export function App() {
           <div className="flex items-center gap-1.5">
             <button
               type="button"
-              onClick={() => setShowAiImport(true)}
-              className="inline-flex items-center gap-1 rounded-xl bg-teal-50 px-2.5 py-1.5 text-xs font-semibold text-teal-700 transition hover:bg-teal-100"
-            >
-              <Sparkles className="h-3.5 w-3.5" />
-              <span className="hidden sm:inline">AI 导入</span>
-            </button>
-            <button
-              type="button"
               onClick={() => setShowCloudModal(true)}
               className="inline-flex items-center gap-1 rounded-xl border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-600 transition hover:bg-slate-50"
               title="云端同步状态"
@@ -453,16 +394,11 @@ export function App() {
 
       {/* 主内容区域 */}
       <main className="mx-auto max-w-5xl px-4 py-5 sm:py-6">
-        {activeTab === 'home' && (
-          <HomeView
-            dataset={dataset}
-            onNavigate={handleNavigate}
-            onOpenAiImport={() => setShowAiImport(true)}
-          />
-        )}
+        {activeTab === 'home' && <HomeView dataset={dataset} onNavigate={handleNavigate} />}
         {activeTab === 'guide' && (
           <GuideView
             completedStepIds={dataset.progress.completedStepIds}
+            initialSubTab={guideSubTab}
             onToggleStep={handleToggleStep}
             onGoToCategory={(catId) => handleNavigate('knowledge', catId)}
           />
@@ -534,13 +470,6 @@ export function App() {
       </nav>
 
       {/* 弹窗 */}
-      {showAiImport && (
-        <AiImportModal
-          dataset={dataset}
-          onImport={handleAiImport}
-          onClose={() => setShowAiImport(false)}
-        />
-      )}
       {showCloudModal && (
         <CloudSyncModal
           gistConfig={gistConfig}
